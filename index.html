@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Real_Search — поисковая страница от Real_Studio.">
+  <title>Real_Search — Real_Studio</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand-small" href="./" aria-label="Real Search — главная">
+      <span class="brand-mark">R<span>S</span></span>
+      <span>REAL<span class="brand-muted">_STUDIO</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-button" id="historyToggle" type="button" aria-label="История поиска" title="История поиска">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8m0-5v5h5M12 7v5l3 2"/></svg>
+      </button>
+      <a class="github-link" href="https://github.com/RealStudioGame" target="_blank" rel="noopener">Real_Studio <span>↗</span></a>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero" aria-labelledby="mainTitle">
+      <div class="status"><span class="status-dot"></span> SEARCH THE WEB</div>
+      <div class="logo-lockup">
+        <div class="logo-symbol">R<span>S</span></div>
+        <div class="logo-word">REAL<span>_SEARCH</span></div>
+      </div>
+      <h1 id="mainTitle">Найди <span>что угодно.</span></h1>
+      <p class="subtitle">Поиск в интернете от Real_Studio</p>
+
+      <form class="search-form" id="searchForm" autocomplete="off">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="searchInput" type="search" name="q" placeholder="Что будем искать?" aria-label="Поисковый запрос" maxlength="300" required>
+        <button class="clear-button" id="clearButton" type="button" aria-label="Очистить" hidden>×</button>
+        <kbd class="enter-hint">ENTER ↵</kbd>
+        <button class="search-button" type="submit" aria-label="Искать">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </form>
+
+      <nav class="search-types" aria-label="Тип поиска">
+        <button class="type-button active" data-type="web" type="button"><span>◎</span> Интернет</button>
+        <button class="type-button" data-type="images" type="button"><span>▧</span> Картинки</button>
+        <button class="type-button" data-type="videos" type="button"><span>▷</span> Видео</button>
+        <button class="type-button" data-type="news" type="button"><span>◷</span> Новости</button>
+      </nav>
+
+      <div class="quick-area">
+        <div class="quick-label">ПОПУЛЯРНЫЕ ЗАПРОСЫ</div>
+        <div class="quick-searches">
+          <button type="button" data-query="GitHub">GitHub</button>
+          <button type="button" data-query="Новости технологий">Новости технологий</button>
+          <button type="button" data-query="Документация Rust">Документация Rust</button>
+          <button type="button" data-query="Игровые движки">Игровые движки</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-panel" id="historyPanel" hidden aria-label="История поиска">
+      <div class="history-heading">
+        <div><span class="eyebrow">YOUR ACTIVITY</span><h2>История поиска</h2></div>
+        <button id="clearHistory" class="text-button" type="button">Очистить</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <p id="emptyHistory" class="empty-history">Здесь пока ничего нет.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> REAL_STUDIO</span>
+    <span class="footer-center">POWERED BY <a href="https://duckduckgo.com/" target="_blank" rel="noopener">DUCKDUCKGO</a></span>
+    <span class="footer-version">REAL_SEARCH <b>v1.0</b></span>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
